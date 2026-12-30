@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Trickle — find the money that quietly trickles away</title>
+<!--TRICKLE_PDFJS-->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+  <header class="masthead">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" role="presentation" focusable="false">
+        <path class="drop" d="M24 4C24 4 8 22.5 8 31a16 16 0 0 0 32 0C40 22.5 24 4 24 4Z"></path>
+      </svg>
+    </span>
+    <h1>Find the money that quietly trickles away</h1>
+    <p class="promise">Everything stays on this device</p>
+  </header>
+
+  <section class="drop-zone" id="drop-zone" aria-labelledby="drop-heading">
+    <h2 class="drop-heading" id="drop-heading">Drop your bank statements here</h2>
+    <p class="drop-hint">PDF statements from your bank. Several months at once works best.</p>
+    <div class="drop-actions">
+      <span class="choose-wrap">
+        <input id="statement-files" class="drop-zone-input" type="file" multiple accept=".pdf,application/pdf,.csv,text/csv" aria-labelledby="drop-heading">
+        <button type="button" class="button button-primary" id="choose-files">Choose files</button>
+      </span>
+      <button type="button" class="button" id="made-up">Try it with made-up data</button>
+    </div>
+    <div class="status" id="drop-status" role="status" aria-live="polite"></div>
+    <p class="needs-months" id="needs-months">1 month cannot show what repeats. Three or more months would show repeating payments.</p>
+  </section>
+
+  <section class="results" id="results" aria-labelledby="results-heading" hidden>
+    <h2 id="results-heading">Your repeating payments</h2>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <button type="button" class="button" id="forget">Forget everything now</button>
+  <a class="how-link" href="#how">How can I be sure?</a>
+</footer>
+
+<p class="visually-hidden" id="yearly-announcer" role="status" aria-live="polite" aria-atomic="true"></p>
+
+<section class="trust" id="how" aria-labelledby="how-heading">
+    <h2 id="how-heading">How can I be sure?</h2>
+    <p>Switch off the internet or the Wi-Fi, then use the page. It keeps working, because everything it needs sits in this one file.</p>
+    <p>This page is a single file on your device. It has no server, no account and no address to send anything to, and nothing is uploaded, stored or kept after you close it.</p>
+    <p>The page carries a Content-Security-Policy — a content policy written inside the file. It stops the browser from connecting to anywhere: the browser itself refuses every request, so it cannot send or fetch anything.</p>
+    <p>What this cannot protect you from: a browser extension that reads the page can see your statements, and a copy of the file that someone has changed is no longer this file. Trickle cannot protect against those two.</p>
+    <p>Inside the file sits the Mozilla PDF reader (pdf.js, version 6.5.438, under the Apache-2.0 licence, with its full licence text beside it). It is in there unchanged, and Trickle's own code around it is unminified and formatted, so you can read what it does.</p>
+</section>
+<p class="visually-hidden" id="reading-names"></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>

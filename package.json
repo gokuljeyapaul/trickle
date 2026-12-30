@@ -1,0 +1,22 @@
+{
+  "name": "trickle",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Find the money that quietly trickles away — one offline HTML file.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "postinstall": "node scripts/ensure-browser.mjs --install",
+    "pretest": "npm run build && node scripts/ensure-browser.mjs",
+    "test": "node scripts/build.mjs && node --test --import ./scripts/test-preload.mjs --test-concurrency=1 test/*.test.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.2",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "6.5.438",
+    "playwright": "1.63.0"
+  }
+}
